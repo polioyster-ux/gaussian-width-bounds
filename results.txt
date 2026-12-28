@@ -1,0 +1,2 @@
+{'c>1': 60, 'floor used': 21, 'tests': 120}
+Both exact slack decompositions agree with direct trace evaluation.

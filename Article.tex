@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{\vspace{-1.6em}Sharp pairwise bounds for joint Gaussian\\ estimation of mode widths}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{}
+\hypersetup{pdftitle={Sharp pairwise bounds for joint Gaussian estimation of mode widths},
+ pdfauthor={Nataliya Polikarpova},linkcolor=blue}
+\newcommand{\normF}[1]{\lVert #1\rVert_{\mathrm F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\done}{\hfill\(\square\)}
+\begin{document}
+
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We characterize all diagonal quadratic upper bounds on the Fisher information of joint Gaussian measurements for independent modes with parameter-dependent widths. Testing each mode separately and each pair by Bell homodyne detection suffices. At fixed widths, whenever a gain over separate detection is possible, the best pair determines the supremum over measurements and response vectors. The sharp uniform factor is $4-2\sqrt2$ for every finite $n\ge2$ and one for a single mode. We give two proofs of the key estimate, one by complex Gram factorization and one by real two-dimensional block determinants. Both allow mixed seeds and arbitrary squeezing.
+\end{abstract}
+
+\section{Model and result}
+Cenni et al.\ \cite{Cenni} studied joint Gaussian thermometry. Navarro et al.\ \cite{Navarro} considered the role of identical probes. For unequal widths, Liu, Wang and Ma \cite[Supplement, Sec.~S6]{Liu} derived the sharp two-mode Bell ratio and identified a remaining algebraic step for larger networks. Yu's Physics Commons proposal \cite{Yu} asks whether the same ceiling holds for every four-mode Gaussian seed. We prove it by characterizing all diagonal bounds in the physical measurement model. We do not assume the auxiliary relaxation in \cite[Eq.~(S33)]{Liu}.
+
+Use vacuum width one and order the quadratures as all positions followed by all momenta. For $n\ge1$ independent modes let $\nu_i\ge1$ be the widths and $\mu_i\in\R$ their responses to a single parameter. Write
+\[
+ V=N\oplus N,\quad D=P\oplus P,\quad
+ N=\diag(\nu_i),\quad P=\diag(\mu_i),\quad
+ \Omega=\begin{pmatrix}0&I_n\\-I_n&0\end{pmatrix}.
+\]
+The mean is fixed. For a real symmetric seed $M$ with $M+\ii\Omega\succeq0$, put
+\[
+ R=V+M,\qquad F_M(\mu)=\tfrac12\Tr(R^{-1}D R^{-1}D).
+\]
+Here $M\succeq0$ by testing real vectors, so $R$ is positive definite. We include homodyne limits when taking suprema. Define
+\[
+ \Gamma(x)=\min\{2x^2,(x+1)^2\},\qquad
+ F_{\rm sep}(\mu)=\sum_i\frac{\mu_i^2}{\Gamma(\nu_i)}.
+\]
+
+As in \cite{Yu}, we allow all real responses, including at $\nu_i=1$. In a differentiable model on a two-sided parameter interval, a width equal to one at an interior point is at a minimum and must have $\mu_i=0$. Section~\ref{sec:gain} treats this restriction separately.
+
+\medskip
+\noindent\textbf{Theorem 1.}
+For positive numbers $g_i$, the bound
+\begin{equation}\label{goal}
+ F_M(\mu)\le\sum_i\mu_i^2/g_i
+\end{equation}
+holds for every allowed seed and every real response vector if and only if
+\begin{equation}\label{tests}
+ g_i\le\Gamma(\nu_i),\qquad g_i+g_j\le(\nu_i+\nu_j)^2\quad(i\ne j).
+\end{equation}
+
+\newpage
+\section{Necessity and the test matrix}
+
+In each test below we use an independent identity seed on every unused mode and set its response to zero.
+
+A one-mode seed $I_2$ gives $\mu_i^2/(\nu_i+1)^2$. The seed with diagonal entries $\epsilon,\epsilon^{-1}$ gives $\mu_i^2/(2\nu_i^2)$ in the limit $\epsilon\downarrow0$. Taking just one nonzero response proves the first test.
+
+For a pair $i,j$, form the orthogonal combinations $q_\pm=(q_i\pm q_j)/\sqrt2$ and likewise $p_\pm$. This simultaneous change preserves $\Omega$. Give $q_-,p_+$ seed variances $\epsilon$ and their conjugates variances $\epsilon^{-1}$, with no seed correlations in these coordinates. Each conjugate pair has product one, hence the uncertainty relation holds. In the order $(q_-,p_+,q_+,p_-)$ the covariance of the pair is
+\[
+ R_{ij}^{\rm pair}=
+ \begin{pmatrix}(s+\epsilon)I_2&tI_2\\tI_2&(s+\epsilon^{-1})I_2\end{pmatrix},
+ \qquad s=\frac{\nu_i+\nu_j}{2},\quad t=\frac{\nu_i-\nu_j}{2}.
+\]
+The lower block has inverse $O(\epsilon)$ and the Schur correction to the upper block tends to zero. Thus the inverse converges to $s^{-1}I_2\oplus0_2$. The observed derivative block is $(\mu_i+\mu_j)I_2/2$. With all other responses zero this yields
+\begin{equation}\label{bell}
+ F_{\rm Bell}=\frac{(\mu_i+\mu_j)^2}{(\nu_i+\nu_j)^2}.
+\end{equation}
+Taking $(\mu_i,\mu_j)=(g_i,g_j)$ proves the second test.
+
+For sufficiency we use the exact dual formula
+\begin{equation}\label{dual}
+ 2F_M(\mu)=\sup_{X=X^t\in\R^{2n\times2n},\ X\ne0}
+ \frac{(\Tr DX)^2}{\Tr(RXRX)}.
+\end{equation}
+Indeed, apply the Hilbert--Schmidt inequality to $R^{1/2}XR^{1/2}$ and $R^{-1/2}DR^{-1/2}$. For $D\ne0$ take $X=R^{-1}DR^{-1}$ for equality. For $D=0$ both sides vanish. The denominator is positive for every nonzero symmetric $X$.
+
+\section{A complex factorization and the pair estimate}
+
+Factor $M+\ii\Omega=BB^*$ with $B\in\mathbb C^{2n\times r}$, where the star denotes conjugate transpose. Set
+\[
+ E=\begin{pmatrix}I_n\\ \ii I_n\end{pmatrix},\qquad Z=[\,E\ \ B\,].
+\]
+Since $EE^*=I_{2n}-\ii\Omega$, the matrix $ZZ^*=I_{2n}+M$ is real. Extend the width list by one entry $d_i=1$ for each column of $B$, taking $d_i=\nu_i$ for the original columns. Use $g_i=0$ on the added columns only. Write $L=\diag(d_i)$ and $A=ZLZ^*$. Then
+\[
+ R=\Re A=\tfrac12(A+\overline A),\qquad
+ \Tr DX=\sum_{i=1}^n\mu_i (Z^*XZ)_{ii}.
+\]
+The trace identity follows because $X$ is real symmetric and the imaginary part of $EPE^*$ is skew-symmetric.
+
+\medskip\noindent
+\textbf{Lemma 2.} Under \eqref{tests}, allowing also $g_i=0$, every real symmetric $X$ satisfies
+\[
+ 2\Tr(RXRX)\ \ge\ \sum_{i=1}^n g_i (Z^*XZ)_{ii}^2 .
+\]
+An alternative proof using real blocks appears in Appendix~\ref{app:real}.
+
+\noindent\textit{Proof.}
+Put $Y=Z^*XZ$ and $T=Z^*X\overline Z$. The first is Hermitian and the second is complex symmetric. Their squared row norms coincide since
+\begin{equation}\label{rows}
+ YY^*=Z^*X(ZZ^*)XZ=Z^*X\overline{(ZZ^*)}XZ=TT^* .
+\end{equation}
+Expand the two factors $R=(A+\overline A)/2$. The two unmixed traces are conjugates and equal $\Tr(LYLY)$, which is real. The two mixed traces agree by cyclicity and equal $\Tr(LTLT^*)$. Thus, summing over the extended index set,
+\begin{equation}\label{split}
+ 2\Tr(RXRX)=\sum_{i,j}d_i d_j\bigl(|Y_{ij}|^2+|T_{ij}|^2\bigr).
+\end{equation}
+
+Define $b_i=\max\{-1,g_i-d_i^2\}$. We claim that
+\begin{equation}\label{weights}
+ b_i+b_j\le 2d_i d_j\qquad\text{for all }i,j .
+\end{equation}
+Before taking the maximum, this follows from $g_i+g_j\le(d_i+d_j)^2$. For equal indices this uses $g_i\le2d_i^2$, and for an added index it uses $g_j\le(d_j+1)^2$. If $b_i=-1$, then $b_j\le2d_j+1$ by the same one-mode bound. Hence $b_i+b_j\le2d_j\le2d_i d_j$. This also covers two added indices.
+
+Symmetry of $T$, the pair estimate \eqref{weights} and \eqref{rows} give
+\[
+ \sum_{i,j}d_i d_j|T_{ij}|^2
+ \ge\sum_{i,j}\tfrac{b_i+b_j}{2}|T_{ij}|^2
+ =\sum_{i,j} b_i|Y_{ij}|^2 .
+\]
+For clarity put $t_{ij}=(b_i+b_j)/2$. By \eqref{split}, symmetry of $|Y_{ij}|$ and the row identity above, the exact difference in Lemma~2 is
+\[
+ 2\Tr(RXRX)-\sum_{i=1}^n g_iY_{ii}^2
+ =\sum_{i,j}(d_id_j-t_{ij})|T_{ij}|^2
+ +\sum_{i,j}(d_id_j+t_{ij}-\delta_{ij}g_i)|Y_{ij}|^2.
+\]
+The first coefficients are nonnegative by \eqref{weights}. In the second sum the off-diagonal coefficients are at least $d_id_j-1\ge0$, and the diagonal coefficients are $d_i^2+b_i-g_i\ge0$. This explains the floor at $-1$ and proves the lemma. \done
+
+\medskip\noindent
+\textit{Completion of Theorem 1.}
+By weighted Cauchy--Schwarz on the original indices,
+\[
+ (\Tr DX)^2\le
+ \left(\sum_{i=1}^n\mu_i^2/g_i\right)
+ \left(\sum_{i=1}^n g_iY_{ii}^2\right)
+ \le 2\Tr(RXRX)\sum_{i=1}^n\mu_i^2/g_i .
+\]
+Equation \eqref{dual} now gives \eqref{goal}. \done
+
+\section{Sharp gain and the four-mode question}\label{sec:gain}
+
+\textbf{Corollary 3.} At fixed widths the exact ratio, optimized over unrestricted real responses and measurements, is
+\begin{equation}\label{ratio}
+ \sup_{\mu\ne0,M}\frac{F_M(\mu)}{F_{\rm sep}(\mu)}
+ =\max\left(\{1\}\cup
+ \left\{\frac{\Gamma(\nu_i)+\Gamma(\nu_j)}{(\nu_i+\nu_j)^2}:i<j\right\}\right).
+\end{equation}
+Indeed a factor $c>0$ works exactly when $g_i=\Gamma(\nu_i)/c$ passes \eqref{tests}. The one-mode case proves the stated separate benchmark by additivity for product seeds. For a winning pair, responses proportional to its two $\Gamma$ values and zero elsewhere realize the ratio in the Bell limit. Equation \eqref{ratio} optimizes the response vector. It does not assert pair optimality for every prescribed vector.
+
+\paragraph{Restricted responses.}
+If responses are supported on a nonempty index set $S$, the exact formula is \eqref{ratio} with pairs restricted to $i,j\in S$. Indeed, let $c_S$ be that restricted maximum. Use $g_i=\Gamma(\nu_i)/c_S$ on $S$ and zero elsewhere in Lemma~2. Every pair crossing the boundary of $S$ satisfies \eqref{tests} because $\Gamma(\nu_i)\le(\nu_i+1)^2\le(\nu_i+\nu_j)^2$. Apply Cauchy--Schwarz only on $S$. The lower tests use only active modes. Thus for two-sided differentiable width models we may take $S=\{i:\nu_i>1\}$, provided it is nonempty. If all widths equal one, all such responses vanish and the ratio is undefined.
+
+\paragraph{Uniform bound.}
+For completeness we maximize the scalar ratio as in \cite[Prop.~1 of Sec.~S6]{Liu}. Write $1\le x\le y$ and $a=1+\sqrt2$. For $y\le a$ the ratio is $1+((y-x)/(x+y))^2$, maximal at $(1,a)$. For $x\le a\le y$ the derivative in $x$ has the sign of $2xy-(y+1)^2\le0$, since $(y+1)^2/(2y)$ increases for $y\ge a$ from $a$. At $x=1$ the ratio is $1+2/(y+1)^2$. For $a\le x\le y$ the derivative in $x$ has the sign of $(x+1)(y-1)-(y+1)^2<0$, reducing to the preceding case. Thus
+\[
+ \boxed{\ F_M(\mu)\le(4-2\sqrt2)\,F_{\rm sep}(\mu)\ } .
+\]
+For any $n\ge2$ take widths $(1,a)$ and responses $(1,a^2)$ on the first two modes and set all other responses to zero. Equation \eqref{bell} gives $4$ against $2+\sqrt2$ separately, covering in particular the four-mode example in \cite{Yu}. For a two-sided differentiable model replace the first width by $1+\delta$, with $\delta>0$. First take $\epsilon\downarrow0$ in the Bell measurement and then $\delta\downarrow0$. This proves the same sharp uniform bound, even though the fixed-width optimum can change at the vacuum boundary. For $n=1$ the sharp factor is one.
+
+
+\section{Finite seeds and a matrix certificate}
+
+For a fixed list of widths let $c$ denote the right side of \eqref{ratio}. When $c>1$ and $\mu\ne0$, every finite seed gives a strict inequality $F_M(\mu)<cF_{\rm sep}(\mu)$. To see this, take $g_i=\Gamma(\nu_i)/c$ on the system columns. In \eqref{weights} the inequality between any system column $i$ and any added column $j$ is strict, since $b_i<2d_i+1$ and $b_j=-1$. Equality in Lemma~2 would force $T_{ij}=0$ on this entire rectangle, or $E^*X\overline B=0$. In addition, the coefficient of $|Y_{ij}|^2$ there is $d_i+(b_i-1)/2>0$. Indeed this is immediate for $d_i>1$, and $b_i>-1$ for $d_i=1$ because $g_i>0$. Thus $E^*XB=0$ as well.
+
+Right-multiply $E^*XB=0$ by $B^*$ and $E^*X\overline B=0$ by $B^t$. Adding gives
+\[
+ 0=E^*X(BB^*+\overline B B^t)=2E^*XM.
+\]
+In fact $M$ is positive definite. If $Mu=0$ for real $u$, then $u^*(M+\ii\Omega)u=0$. Positivity implies $(M+\ii\Omega)u=0$, so $\Omega u=0$ and $u=0$. Thus $E^*X=0$, whose real and imaginary parts force both row halves of $X$ to vanish. This contradicts the nonzero maximizing test matrix in \eqref{dual}.
+
+For direct comparison with \cite{Yu}, let $W=R^{-1}$ and group its rows and columns by mode. The symmetric matrix $K_{ij}=\|W_{ij}\|_{\rm F}^2/2$ satisfies $F_M(\mu)=\mu^tK\mu$ by block multiplication. Theorem~1 therefore gives
+\[
+ K\preceq\diag(1/g_i)
+\]
+for every admissible list in \eqref{tests}. The supplementary scripts check this matrix bound and both proofs of Lemma~2 on rational examples. The proofs are independent of these checks.
+
+\clearpage
+\appendix
+\numberwithin{equation}{section}
+\section{Real block proof of Lemma 2}\label{app:real}
+Group coordinates by mode so that $V=\bigoplus_i\nu_i I_2$ and $\Omega=\bigoplus_i J$, where
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+Let $X$ be real symmetric with $2\times2$ blocks $X_{ij}$. The system diagonal entries $Y_{ii}$ of the main proof are $\Tr X_{ii}$. We will show directly that
+\begin{equation}\label{real}
+ 2\Tr(RXRX)\ge\sum_i g_i(\Tr X_{ii})^2 .
+\end{equation}
+Only physical mode indices occur in this appendix. Put
+\[
+ r_i=\sum_j\det X_{ij},\quad H_i=(XMX)_{ii},\quad
+ p_i=\Tr H_i,\quad b_i=\max\{-1,g_i-\nu_i^2\}.
+\]
+
+\noindent\textbf{Step 1. Bounds from the uncertainty relation.}
+The identity $UJU^t=(\det U)J$ for real $2\times2$ matrices gives $(X\Omega X)_{ii}=r_iJ$. The corresponding principal block of $X(M+\ii\Omega)X$ is $H_i+\ii r_iJ\succeq0$. Hence $H_i\succeq0$ and $\det H_i\ge r_i^2$, so $p_i\ge2|r_i|$.
+
+Both $M+\ii\Omega$ and $X(M-\ii\Omega)X$ are positive semidefinite. The trace of their product is nonnegative by inserting the square root of the first factor on either side of the second. The imaginary terms cancel by cyclicity, giving
+\[
+ 0\le\Tr(MXMX)+\Tr(\Omega X\Omega X)
+ =\Tr(MXMX)-2\sum_i r_i .
+\]
+Since $-1\le b_i\le2\nu_i+1$ and $\nu_i\ge1$, we have $|b_i-1|\le2\nu_i$. Thus $(b_i-1)r_i\le\nu_i p_i$ and
+\begin{equation}\label{mixed}
+ 4\Tr(VXMX)+2\Tr(MXMX)
+ \ge4\sum_i(\nu_i p_i+r_i)\ge4\sum_i b_i r_i .
+\end{equation}
+
+\noindent\textbf{Step 2. Block determinants.}
+Expanding $R=V+M$ and using $\det X_{ij}=\det X_{ji}$ in \eqref{mixed}, we obtain
+\[
+ 2\Tr(RXRX)\ge
+ \sum_{i,j}\left[2\nu_i\nu_j\normF{X_{ij}}^2
+                  +2(b_i+b_j)\det X_{ij}\right].
+\]
+For $i\ne j$ each term is nonnegative by $2|\det U|\le\normF{U}^2$ and
+$-2\nu_i\nu_j\le b_i+b_j\le2\nu_i\nu_j$. The lower bound follows from $b_i,b_j\ge-1$ and the upper bound is the scalar estimate \eqref{weights}.
+
+For a diagonal block with eigenvalues $s,t$, the bracket equals
+\[
+ (\nu_i^2+b_i)(s+t)^2+(\nu_i^2-b_i)(s-t)^2
+ \ge g_i(\Tr X_{ii})^2
+\]
+because $g_i-\nu_i^2\le b_i\le\nu_i^2$. Summing gives \eqref{real}. \done
+
+\paragraph{Direct conclusion.}
+One can also finish the sufficiency proof without the supremum in \eqref{dual}. Set $X=R^{-1}DR^{-1}$. Then $\Tr(DX)=\Tr(RXRX)=2F_M(\mu)$. Applying weighted Cauchy--Schwarz to $\sum_i\mu_i\Tr X_{ii}$ and using \eqref{real} gives
+\[
+ 4F_M(\mu)^2\le4F_M(\mu)\sum_i\mu_i^2/g_i .
+\]
+For $\mu\ne0$ divide by $4F_M(\mu)>0$. For $\mu=0$ the conclusion is immediate.
+
+\newpage
+\noindent\textbf{Strictness for finite seeds.}
+If $g_i=\Gamma(\nu_i)/c$ with $c>1$, then $|b_i-1|<2\nu_i$ for every $i$. For $X\ne0$, positive definiteness of $M$ gives some $p_i>0$. Then $(b_i-1)r_i<\nu_i p_i$ even if $r_i=0$, so \eqref{mixed} and \eqref{real} are strict.
+
+\section{Reproducibility of the supporting checks}
+The following finite tests are included to facilitate inspection of the algebra. Both scripts use exact integer and rational arithmetic in the Python standard library.
+
+\paragraph{Matrix bound.}
+The script \texttt{check.py} generates pure seeds by symplectic shears and mixed seeds by adding positive noise. For each of $n=1,2,3,4,5,8$ it tests ten seeds of each type. It constructs $K$ from the inverse covariance and checks positive semidefiniteness of $\diag(1/g_i)-K$ by symmetric elimination. Each seed is tested with two weight lists, giving 240 matrix checks. The first list uses the factor in \eqref{ratio}. The second uses
+\[
+ g_i=\min\{\Gamma(\nu_i),\,\nu_i^2+(\min_j\nu_j)^2\}.
+\]
+It satisfies the pair constraint because $(\min_k\nu_k)^2\le\nu_i\nu_j$.
+
+\paragraph{Two decompositions of the difference.}
+The script \texttt{recheck.py} computes the difference between the two sides of \eqref{real} directly for 120 further cases with $n=1,2,3,4,8$. It then reconstructs the same difference from the nonnegative terms in the complex proof and from the block inequalities of Appendix~\ref{app:real}. Both reconstructions agree exactly in every case. In 21 cases the floor at $-1$ changes at least one system weight $b_i$.
+
+\paragraph{Acknowledgement.}
+OpenAI Codex assisted with the literature search, proof development, verification and drafting.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Cenni} M.~F.~B. Cenni, L. Lami, A. Ac\'in and M. Mehboudi,
+\emph{Thermometry of Gaussian quantum systems using Gaussian measurements},
+\href{https://arxiv.org/abs/2110.02098}{arXiv:2110.02098}.
+\bibitem{Navarro} J. Navarro, S. Morelli, M. Sanz and M. Mehboudi,
+\emph{On super additivity of Fisher information in fully Gaussian metrology},
+\href{https://arxiv.org/abs/2512.20534}{arXiv:2512.20534}.
+\bibitem{Liu} J. Liu, Z. Wang and D. Ma,
+\emph{Gaussian Fisher Information Is Superadditive},
+\href{https://arxiv.org/abs/2610.02625v1}{arXiv:2610.02625v1}, Supplement S6.
+\bibitem{Yu} H.-M. Yu, \emph{Can four modes beat the two-mode ceiling on joint Gaussian sensing?}
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/11503}{Physics Commons proposal \#11503} (2026).
+\end{thebibliography}
+\end{document}

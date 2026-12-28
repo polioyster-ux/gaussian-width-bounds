@@ -1,0 +1,8 @@
+1 modes: 10 pure and 10 mixed seeds passed
+2 modes: 10 pure and 10 mixed seeds passed
+3 modes: 10 pure and 10 mixed seeds passed
+4 modes: 10 pure and 10 mixed seeds passed
+5 modes: 10 pure and 10 mixed seeds passed
+8 modes: 10 pure and 10 mixed seeds passed
+Bell ratio at (1,12/5): 338/289
+All 240 matrix checks and controls passed.
