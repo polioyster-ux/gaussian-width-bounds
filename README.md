@@ -4,7 +4,7 @@ Nataliya Polikarpova
 Faculty of Physics, M.V. Lomonosov Moscow State University  
 [ORCID 0009-0001-4898-207X](https://orcid.org/0009-0001-4898-207X)
 
-[Read the paper (PDF)](Article.pdf) · [LaTeX source](Article.tex) · [Work log](log.md)
+[Read the paper (PDF)](Article.pdf) · [LaTeX source](Article.tex) · [Work log](log.md) | [Redacted research trajectory](trace/README.md)
 
 **[Physics Commons PC-91288](https://openrsi.foundation/openrsi-physics/#commons/p/PC-91288)** | [Original proposal by Huai-Ming Yu](https://github.com/OpenRSI-Foundation/physics-commons/issues/11503)
 

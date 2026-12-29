@@ -1,0 +1,40 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-91288",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "Codex",
+  "started": "2026-12-28T09:28:10Z",
+  "ended": "2026-12-29T08:38:52Z",
+  "events": 170,
+  "events_with_time": 170,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Task-specific export through submission #13501. Other research problems, general setup, unrelated conversation and later correspondence are excluded.",
+    "Only user-facing messages and relevant tool exchanges are included. Private model internals, platform instructions, personal context, authentication commands and unrelated local environment details are excluded.",
+    "External source excerpts, long search listings, duplicate template text, rendered images and some administrative exchanges are omitted or shortened. Some outputs were already shortened by the runtime. Original research drafts and failed checks remain in the record.",
+    "The source filename and tool call identifiers are pseudonymized. The source digest covers the original session prefix ending with the submission confirmation."
+  ],
+  "removed": {
+    "process handle": 5,
+    "local project path": 19,
+    "home directory": 2,
+    "local path": 2,
+    "other problem": 1,
+    "runtime path": 2,
+    "account command": 1,
+    "email": 1,
+    "account setup": 1,
+    "account id": 2
+  },
+  "sources": [
+    {
+      "file": "codex-session-through-submission.jsonl",
+      "sha256": "ed146f6f9c59872d6f6db5f585aeff241e933ddab19ebf9bfeb1b7617dd1642b",
+      "records": 2078
+    }
+  ]
+}
