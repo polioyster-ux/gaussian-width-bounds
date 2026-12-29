@@ -6,7 +6,9 @@ Faculty of Physics, M.V. Lomonosov Moscow State University
 
 [Read the paper (PDF)](Article.pdf) · [LaTeX source](Article.tex) · [Work log](log.md)
 
-This paper addresses [Huai-Ming Yu’s Physics Commons proposal #11503](https://github.com/OpenRSI-Foundation/physics-commons/issues/11503). It proves the sharp uniform bound $F_{\mathrm{joint}} \le (4-2\sqrt{2}) F_{\mathrm{sep}}$ for every finite number of modes $n \ge 2$ and gives the exact fixed-width supremum over measurements and response vectors. Section 4 covers restrictions on which modes can respond. Appendix A gives the second proof via real blocks. Appendix B documents the exact checks. The references and the disclosure of AI assistance are in the paper.
+**[Physics Commons PC-91288](https://openrsi.foundation/openrsi-physics/#commons/p/PC-91288)** | [Original proposal by Huai-Ming Yu](https://github.com/OpenRSI-Foundation/physics-commons/issues/11503)
+
+Four modes cannot beat the two-mode ceiling. The paper proves the sharp uniform bound $F_{\mathrm{joint}} \le (4-2\sqrt{2}) F_{\mathrm{sep}}$ for every finite number of modes $n \ge 2$ and gives the exact fixed-width supremum over measurements and response vectors. Section 4 covers restrictions on which modes can respond. Appendix A gives the second proof via real blocks. Appendix B documents the exact checks. The references and the disclosure of AI assistance are in the paper.
 
 ## Build and verification
 
@@ -25,3 +27,9 @@ A complex Gram factorization of the seed uncertainty relation reduces the bound 
 - [Cenni et al.](https://arxiv.org/abs/2110.02098) and [Navarro et al.](https://arxiv.org/abs/2512.20534) give the Gaussian metrology background.
 - [Liu, Wang and Ma, Supplement S6](https://arxiv.org/abs/2610.02625v1) give the sharp Bell ratio and describe the remaining multimode question.
 - [Huai-Ming Yu, Physics Commons proposal #11503](https://github.com/OpenRSI-Foundation/physics-commons/issues/11503) states the four-mode problem.
+
+## Submission history
+
+The [initial manuscript](https://github.com/polioyster-ux/gaussian-width-bounds/tree/68cb619c4e289fc32044c298e13a9f1a8e13860e) was [linked on proposal #11503](https://github.com/OpenRSI-Foundation/physics-commons/issues/11503#issuecomment-8152946210) on 28 December 2026 at 14:08 UTC. [The organizers assigned PC-91288](https://github.com/OpenRSI-Foundation/physics-commons/issues/11503#issuecomment-8164380670) at 21:09 UTC.
+
+[Submission #12359](https://github.com/OpenRSI-Foundation/physics-commons/issues/12359), filed at 22:51 UTC that day, also gives the uniform bound. Our Theorem 1 characterizes the admissible diagonal weights, and Corollary 3 determines the exact optimum for each fixed width vector.

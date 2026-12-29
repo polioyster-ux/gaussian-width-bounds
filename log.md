@@ -7,3 +7,5 @@
 - Rechecked the equality conditions, single-mode case and vacuum boundary. Derived a second proof using determinants of real blocks. Added the second proof in Appendix A and documented the checks in Appendix B.
 - Built the six-page paper with tectonic Article.tex and inspected rendered pages. Ran python check.py for 240 matrix checks and python recheck.py for 120 additional cases. The exact outputs are in check_output.txt and results.txt.
 - OpenAI Codex assisted with the literature search, derivations, review, manuscript and checks. The scripts provide supplementary tests. This log is a summary of the work.
+
+- Updated the paper and README after assignment of PC-91288. Compared the published statement with the model in Section 1 and checked the separate solution claim in issue #12359. The diagonal criterion and fixed-width optimum were already in the first public version. Rebuilt the paper and reran both supplementary scripts.

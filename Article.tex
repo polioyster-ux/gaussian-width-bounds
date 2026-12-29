@@ -8,8 +8,8 @@
 \author{Nataliya Polikarpova\\[4pt]
 \small Faculty of Physics, M.V. Lomonosov Moscow State University\\
 \small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
-\date{}
-\hypersetup{pdftitle={Sharp pairwise bounds for joint Gaussian estimation of mode widths},
+\date{\small\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-91288}{Physics Commons PC-91288}}
+\hypersetup{pdftitle={PC-91288: Sharp pairwise bounds for joint Gaussian estimation of mode widths},
  pdfauthor={Nataliya Polikarpova},linkcolor=blue}
 \newcommand{\normF}[1]{\lVert #1\rVert_{\mathrm F}}
 \newcommand{\Tr}{\operatorname{Tr}}
@@ -26,7 +26,7 @@ We characterize all diagonal quadratic upper bounds on the Fisher information of
 \end{abstract}
 
 \section{Model and result}
-Cenni et al.\ \cite{Cenni} studied joint Gaussian thermometry. Navarro et al.\ \cite{Navarro} considered the role of identical probes. For unequal widths, Liu, Wang and Ma \cite[Supplement, Sec.~S6]{Liu} derived the sharp two-mode Bell ratio and identified a remaining algebraic step for larger networks. Yu's Physics Commons proposal \cite{Yu} asks whether the same ceiling holds for every four-mode Gaussian seed. We prove it by characterizing all diagonal bounds in the physical measurement model. We do not assume the auxiliary relaxation in \cite[Eq.~(S33)]{Liu}.
+Cenni et al.\ \cite{Cenni} studied joint Gaussian thermometry. Navarro et al.\ \cite{Navarro} considered the role of identical probes. For unequal widths, Liu, Wang and Ma \cite[Supplement, Sec.~S6]{Liu} derived the sharp two-mode Bell ratio and identified a remaining algebraic step for larger networks. Physics Commons problem PC-91288, proposed by Yu \cite{Yu}, asks whether the same ceiling holds for every four-mode Gaussian seed. We prove it by characterizing all diagonal bounds in the physical measurement model. We do not assume the auxiliary relaxation in \cite[Eq.~(S33)]{Liu}.
 
 Use vacuum width one and order the quadratures as all positions followed by all momenta. For $n\ge1$ independent modes let $\nu_i\ge1$ be the widths and $\mu_i\in\R$ their responses to a single parameter. Write
 \[
@@ -252,6 +252,9 @@ It satisfies the pair constraint because $(\min_k\nu_k)^2\le\nu_i\nu_j$.
 \paragraph{Two decompositions of the difference.}
 The script \texttt{recheck.py} computes the difference between the two sides of \eqref{real} directly for 120 further cases with $n=1,2,3,4,8$. It then reconstructs the same difference from the nonnegative terms in the complex proof and from the block inequalities of Appendix~\ref{app:real}. Both reconstructions agree exactly in every case. In 21 cases the floor at $-1$ changes at least one system weight $b_i$.
 
+\paragraph{Related submission.}
+The \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/11503\#issuecomment-8152946210}{first public version} of this work was linked on 28 December 2026. A separate \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/12359}{submission to PC-91288} also obtains the uniform bound for all finite mode counts. Theorem~1 here characterizes all admissible diagonal bounds, yielding the fixed-width optimum in Corollary~3.
+
 \paragraph{Acknowledgement.}
 OpenAI Codex assisted with the literature search, proof development, verification and drafting.
 
@@ -266,6 +269,7 @@ OpenAI Codex assisted with the literature search, proof development, verificatio
 \emph{Gaussian Fisher Information Is Superadditive},
 \href{https://arxiv.org/abs/2610.02625v1}{arXiv:2610.02625v1}, Supplement S6.
 \bibitem{Yu} H.-M. Yu, \emph{Can four modes beat the two-mode ceiling on joint Gaussian sensing?}
-\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/11503}{Physics Commons proposal \#11503} (2026).
+\href{https://openrsi.foundation/openrsi-physics/\#commons/p/PC-91288}{Physics Commons PC-91288},
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/11503}{original proposal \#11503} (2026).
 \end{thebibliography}
 \end{document}
